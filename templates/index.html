@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Film Öneri Sistemi</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon">🎬</span>
+        <div>
+          <h1>Film Öneri Sistemi</h1>
+          <p class="brand-sub">MovieLens 25M · Hibrit Derin Öğrenme Modeli</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value" id="stat-movies">—</span>
+          <span class="stat-label">Film</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-genres">—</span>
+          <span class="stat-label">Tür</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+    <section class="panel">
+      <h2 class="section-title"><span class="step">1</span> Sevdiğin filmleri seç</h2>
+      <p class="section-desc">Aramaya yaz ya da aşağıdaki popüler filmlerden tıkla. Birden fazla film seçebilirsin.</p>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="search-input" type="text" placeholder="Film adı yaz... (örn. Matrix, Inception, Interstellar)"
+                 autocomplete="off" spellcheck="false" aria-label="Film ara">
+          <button id="search-clear" class="icon-btn hidden" type="button" aria-label="Aramayı temizle">✕</button>
+        </div>
+        <ul id="suggestions" class="suggestions hidden" role="listbox"></ul>
+      </div>
+
+      <div class="picked-wrap">
+        <div class="picked-head">
+          <span class="picked-title">Sevdiklerim <span class="count-badge" id="picked-count">0</span></span>
+          <button id="clear-btn" class="link-btn" type="button">Tümünü temizle</button>
+        </div>
+        <div id="picked-list" class="picked-list">
+          <span class="picked-empty">Henüz film seçmedin. Boş bırakırsan popüler filmleri gösteririm.</span>
+        </div>
+      </div>
+
+      <div class="quick-pick">
+        <div class="quick-head">Popüler filmlerden hızlı seç</div>
+        <div id="popular-chips" class="popular-chips"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title"><span class="step">2</span> Tür filtresi <small>(isteğe bağlı)</small></h2>
+      <p class="section-desc">Film seçmezsen seçtiğin türün en popüler filmleri listelenir.</p>
+      <div id="genre-list" class="genre-list"></div>
+
+      <div class="action-row">
+        <label class="k-select-wrap" for="k-select">Öneri sayısı
+          <select id="k-select">
+            <option value="8">8</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+          </select>
+        </label>
+        <button id="recommend-btn" class="primary-btn" type="button">
+          <span aria-hidden="true">✨</span> Öneri Al
+        </button>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div class="results-head">
+        <div>
+          <h2 id="results-title" class="results-title">Popüler Filmler</h2>
+          <p id="results-subtitle" class="results-subtitle">Yükleniyor...</p>
+        </div>
+        <span id="results-badge" class="results-badge hidden"></span>
+      </div>
+
+      <div id="results-loading" class="loader hidden"><span class="spinner"></span> Yükleniyor...</div>
+      <div id="results-grid" class="results-grid"></div>
+      <div id="results-empty" class="empty-state hidden"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <span>Yerel çalışır · Veriler bilgisayarından dışarı çıkmaz</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
