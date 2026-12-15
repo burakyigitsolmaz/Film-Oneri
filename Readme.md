@@ -2,6 +2,9 @@
 
 Bu proje, **GroupLens MovieLens 25M** veri seti ve `all-MiniLM-L6-v2` metin gömmeleri (embeddings) kullanılarak eğitilmiş bir hibrit film öneri modelini, yerel bir **Flask** web arayüzü üzerinden sunmak için geliştirilmiştir.
 
+![Eğitim Eğrisi](egitim_egrisi.png)
+
+
 ## Nasıl Çalışıyor?
 
 1. **Veri Kaynağı:** Eğitim aşamasında [GroupLens MovieLens 25M](https://files.grouplens.org/datasets/movielens/ml-25m.zip) veri seti (`ratings.csv`, `movies.csv`, `tags.csv`) kullanılmıştır.
