@@ -1,6 +1,6 @@
 # Film Öneri Sistemi (Hibrit Derin Öğrenme + Flask Arayüzü)
 
-Bu proje, **GroupLens MovieLens 25M** veri seti ve `all-MiniLM-L6-v2` metin gömmeleri (embeddings) kullanılarak eğitilmiş bir hibrit film öneri modelini, yerel bir **Flask** web arayüzü üzerinden sunmak için geliştirilmiştir.
+Bu proje, **GroupLens MovieLens 25M** veri seti ve `all-MiniLM-L6-v2` metin gömmeleri (embeddings) kullanılarak eğitilmiş bir hibrit film öneri modelini, yerel bir **Flask** web arayüzü üzerinden kullanmak için geliştirilmiştir. 8 epoch eğittim, koyduğum erken durdurmayla en düşük doğrulama hatasını veren 4. epoch'u kullandım. Ondan sonra overfitting başlıyor, o yüzden 4. epoch'un ağırlıklarını aldım.
 
 ![Eğitim Eğrisi](egitim_egrisi.png)
 
